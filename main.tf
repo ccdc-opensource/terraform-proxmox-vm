@@ -4,6 +4,9 @@ locals {
       (var.root_disk.slot) = {
         size_gb      = var.root_disk.size_gb
         datastore_id = null
+        ssd          = var.root_disk.ssd
+        discard      = var.root_disk.discard
+        iothread     = var.root_disk.iothread
       }
     },
     {
@@ -164,6 +167,9 @@ resource "proxmox_virtual_environment_vm" "vm" {
     content {
       interface = disk.key
       size      = disk.value.size_gb
+      ssd       = disk.value.ssd
+      discard   = disk.value.discard
+      iothread  = disk.value.iothread
       datastore_id = var.root_disk == null ? disk.value.datastore_id : (
         disk.key == var.root_disk.slot ? var.root_disk.datastore_id : disk.value.datastore_id
       )

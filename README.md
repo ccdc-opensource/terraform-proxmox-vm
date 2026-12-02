@@ -61,6 +61,9 @@ module "vm" {
   root_disk = {
     slot         = "scsi0"
     size_gb      = 128
+    ssd          = true
+    discard      = "on"
+    iothread     = false
     datastore_id = "local-lvm"
   }
 }
@@ -123,8 +126,8 @@ Legacy provider defaults may still apply.
 | `memory_size` | number | RAM in MiB, integer 64-268435456. |
 | `network_bridge` | string | Opt into managing `net0` as a VirtIO NIC on this bridge. |
 | `cloud_init` | object | Legacy only. Null omits initialization; `{}` enables native cloud-init with the indexed VM name as hostname. Other settings are optional. |
-| `root_disk` | object | OS disk `slot`, `size_gb`, and optional `datastore_id`; all three are required in legacy mode. |
-| `additional_disks` | map(object) | Disk slot to `{ size_gb, datastore_id }`; default `{}`. |
+| `root_disk` | object | OS disk `slot`, `size_gb`, and optional `ssd`, `discard`, `iothread`, and `datastore_id`; all three legacy-required fields are `slot`, `size_gb`, and `datastore_id`. |
+| `additional_disks` | map(object) | Disk slot to `{ size_gb, datastore_id, ssd?, discard?, iothread? }`; default `{}`. |
 
 In legacy mode, the provider may skip empty tag lists during clone creation and
 refresh. Consequently, inherited template tags or previously unmanaged tags

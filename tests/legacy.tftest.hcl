@@ -83,6 +83,9 @@ run "legacy_overrides_when_applied_map_all_shared_inputs" {
     root_disk = {
       slot         = "sata0"
       size_gb      = 256
+      ssd          = true
+      discard      = "on"
+      iothread     = false
       datastore_id = "clone-storage"
     }
     additional_disks = {
@@ -123,7 +126,7 @@ run "legacy_overrides_when_applied_map_all_shared_inputs" {
       length(vm.disk) == 3 &&
       alltrue([
         for disk in vm.disk :
-        disk.interface == "sata0" ? disk.size == 256 && disk.datastore_id == "clone-storage" :
+        disk.interface == "sata0" ? disk.size == 256 && disk.datastore_id == "clone-storage" && disk.ssd == true && disk.discard == "on" && disk.iothread == false :
         disk.interface == "scsi1" ? disk.size == 64 && disk.datastore_id == "data-storage" :
         disk.interface == "scsi2" ? disk.size == 128 && disk.datastore_id == "data-storage" : false
       ])
