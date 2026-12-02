@@ -59,6 +59,7 @@ run "explicit_overrides_when_planned_manage_only_supported_fields" {
     source_node_name = "pve-source"
     target_datastore = "clone-storage"
     cpu_cores        = 4
+    cpu_type         = "qemu64"
     memory_size      = 8192
     network_bridge   = "vmbr-test"
     vm_description   = "Test clone"
@@ -69,7 +70,7 @@ run "explicit_overrides_when_planned_manage_only_supported_fields" {
     condition = (
       proxmox_cloned_vm.vm[0].cpu.cores == 4 &&
       proxmox_cloned_vm.vm[0].cpu.sockets == null &&
-      proxmox_cloned_vm.vm[0].cpu.type == null &&
+      proxmox_cloned_vm.vm[0].cpu.type == "qemu64" &&
       proxmox_cloned_vm.vm[0].memory.size == 8192 &&
       proxmox_cloned_vm.vm[0].memory.balloon == null &&
       proxmox_cloned_vm.vm[0].memory.shares == null
