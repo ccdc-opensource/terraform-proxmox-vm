@@ -106,10 +106,10 @@ run "root_disk_when_supplied_manages_only_its_slot_and_size" {
 
   variables {
     root_disk = {
-      slot    = "virtio0"
-      size_gb = 128
-      ssd     = true
-      discard = "on"
+      slot     = "virtio0"
+      size_gb  = 128
+      ssd      = true
+      discard  = "on"
       iothread = false
     }
   }
