@@ -119,6 +119,7 @@ Legacy provider defaults may still apply.
 | `vm_description` | string | Optional description override. |
 | `tags` | set(string) | Optional tags; `[]` clears tags only in experimental mode. |
 | `cpu_cores` | number | Cores per socket, integer 1-1024. |
+| `cpu_type` | string | CPU type exposed to the VM; defaults to `qemu64` for cross-node compatibility. |
 | `memory_size` | number | RAM in MiB, integer 64-268435456. |
 | `network_bridge` | string | Opt into managing `net0` as a VirtIO NIC on this bridge. |
 | `cloud_init` | object | Legacy only. Null omits initialization; `{}` enables native cloud-init with the indexed VM name as hostname. Other settings are optional. |
