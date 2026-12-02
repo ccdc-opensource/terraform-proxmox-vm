@@ -75,6 +75,7 @@ run "legacy_overrides_when_applied_map_all_shared_inputs" {
     source_node_name = "pve-source"
     target_datastore = "clone-storage"
     cpu_cores        = 4
+    cpu_type         = "qemu64"
     memory_size      = 8192
     network_bridge   = "vmbr-test"
     vm_description   = "Legacy test"
@@ -106,6 +107,7 @@ run "legacy_overrides_when_applied_map_all_shared_inputs" {
       vm.clone[0].node_name == "pve-source" &&
       vm.clone[0].datastore_id == "clone-storage" &&
       vm.cpu[0].cores == 4 &&
+      vm.cpu[0].type == "qemu64" &&
       vm.memory[0].dedicated == 8192 &&
       vm.network_device[0].bridge == "vmbr-test" &&
       vm.network_device[0].model == "virtio" &&

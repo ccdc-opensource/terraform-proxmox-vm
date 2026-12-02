@@ -30,6 +30,7 @@ resource "proxmox_cloned_vm" "vm" {
 
   cpu = var.cpu_cores == null ? null : {
     cores = var.cpu_cores
+    type  = var.cpu_type
   }
 
   memory = var.memory_size == null ? null : {
@@ -133,6 +134,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
     for_each = var.cpu_cores == null ? [] : [var.cpu_cores]
     content {
       cores = cpu.value
+      type  = var.cpu_type
     }
   }
 

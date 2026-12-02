@@ -107,6 +107,18 @@ variable "cpu_cores" {
   }
 }
 
+variable "cpu_type" {
+  description = "CPU type exposed to the VM. Use a portable type such as qemu64 for cross-node clones."
+  type        = string
+  default     = "qemu64"
+  nullable    = false
+
+  validation {
+    condition     = trimspace(var.cpu_type) != ""
+    error_message = "cpu_type must not be empty or whitespace."
+  }
+}
+
 variable "memory_size" {
   description = "Optional RAM in MiB (64-268435456). Review legacy memory-block defaults and template ballooning settings."
   type        = number
