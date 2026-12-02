@@ -108,6 +108,9 @@ run "root_disk_when_supplied_manages_only_its_slot_and_size" {
     root_disk = {
       slot    = "virtio0"
       size_gb = 128
+      ssd     = true
+      discard = "on"
+      iothread = false
     }
   }
 
@@ -117,7 +120,10 @@ run "root_disk_when_supplied_manages_only_its_slot_and_size" {
       proxmox_cloned_vm.vm[0].disk.virtio0.size_gb == 128 &&
       proxmox_cloned_vm.vm[0].disk.virtio0.datastore_id == null &&
       proxmox_cloned_vm.vm[0].disk.virtio0.file == null &&
-      proxmox_cloned_vm.vm[0].disk.virtio0.cache == null
+      proxmox_cloned_vm.vm[0].disk.virtio0.cache == null &&
+      proxmox_cloned_vm.vm[0].disk.virtio0.ssd == true &&
+      proxmox_cloned_vm.vm[0].disk.virtio0.discard == "on" &&
+      proxmox_cloned_vm.vm[0].disk.virtio0.iothread == false
     )
     error_message = "OS disk growth must target the supplied slot without supplying a new volume or tuning."
   }

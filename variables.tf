@@ -204,6 +204,9 @@ variable "root_disk" {
   type = object({
     slot         = string
     size_gb      = number
+    ssd          = optional(bool)
+    discard      = optional(string)
+    iothread     = optional(bool)
     datastore_id = optional(string)
   })
   default = null
@@ -227,6 +230,13 @@ variable "root_disk" {
     )
     error_message = "root_disk.datastore_id must be null or a non-empty datastore name."
   }
+
+  validation {
+    condition = var.root_disk == null ? true : (
+      var.root_disk.discard == null ? true : contains(["ignore", "on"], var.root_disk.discard)
+    )
+    error_message = "root_disk.discard must be ignore or on."
+  }
 }
 
 variable "additional_disks" {
@@ -234,6 +244,9 @@ variable "additional_disks" {
   type = map(object({
     size_gb      = number
     datastore_id = string
+    ssd          = optional(bool)
+    discard      = optional(string)
+    iothread     = optional(bool)
   }))
   default  = {}
   nullable = false
@@ -263,5 +276,14 @@ variable "additional_disks" {
       )
     ])
     error_message = "Each additional disk must have a non-empty datastore_id."
+  }
+
+  validation {
+    condition = alltrue([
+      for disk in var.additional_disks : disk == null ? true : (
+        disk.discard == null ? true : contains(["ignore", "on"], disk.discard)
+      )
+    ])
+    error_message = "Each additional disk discard value must be ignore or on."
   }
 }
