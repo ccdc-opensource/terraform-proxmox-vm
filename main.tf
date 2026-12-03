@@ -49,7 +49,8 @@ resource "proxmox_cloned_vm" "vm" {
 
   disk = length(local.disks) == 0 ? null : local.disks
 
-  delete_unreferenced_disks_on_destroy = false
+  delete_unreferenced_disks_on_destroy = var.delete_unreferenced_disks_on_destroy
+  purge_on_destroy                     = var.purge_on_destroy
 
   lifecycle {
     precondition {
@@ -176,7 +177,9 @@ resource "proxmox_virtual_environment_vm" "vm" {
     }
   }
 
-  delete_unreferenced_disks_on_destroy = false
+  delete_unreferenced_disks_on_destroy = var.delete_unreferenced_disks_on_destroy
+  purge_on_destroy                     = var.purge_on_destroy
+
 
   lifecycle {
     ignore_changes = [node_name]

@@ -34,7 +34,7 @@ The module does not install, configure, or invoke ProxLB.
 ## Requirements
 
 - Terraform >= 1.7.0.
-- `bpg/proxmox ~> 0.118.1`.
+- `bpg/proxmox ~> 0.125.0`.
 - An existing, bootable template and permissions to clone/configure VMs on the
   target node and storage.
 - Provider authentication configured in the calling root module. Use the
@@ -128,6 +128,8 @@ Legacy provider defaults may still apply.
 | `cloud_init` | object | Legacy only. Null omits initialization; `{}` enables native cloud-init with the indexed VM name as hostname. Other settings are optional. |
 | `root_disk` | object | OS disk `slot`, `size_gb`, and optional `ssd`, `discard`, `iothread`, and `datastore_id`; all three legacy-required fields are `slot`, `size_gb`, and `datastore_id`. |
 | `additional_disks` | map(object) | Disk slot to `{ size_gb, datastore_id, ssd?, discard?, iothread? }`; default `{}`. |
+| `delete_unreferenced_disks_on_destroy` | bool | Delete unreferenced disks when destroying a VM; default `false`. |
+| `purge_on_destroy` | bool | Purge the VM from Proxmox configuration on destroy; default `false`. |
 
 In legacy mode, the provider may skip empty tag lists during clone creation and
 refresh. Consequently, inherited template tags or previously unmanaged tags
@@ -346,7 +348,7 @@ terraform -chdir=examples/disks validate
 ## Provider references
 
 - [bpg/proxmox provider repository](https://github.com/bpg/terraform-provider-proxmox)
-- [Cloned VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/resources/cloned_vm.md)
-- [Legacy VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/resources/virtual_environment_vm.md)
-- [Template inheritance guide](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/guides/cloned-vm.md)
+- [Cloned VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/resources/cloned_vm.md)
+- [Legacy VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/resources/virtual_environment_vm.md)
+- [Template inheritance guide](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/guides/cloned-vm.md)
 - [Device update implementation](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/fwprovider/nodes/clonedvm/resource.go)
