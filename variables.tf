@@ -287,3 +287,17 @@ variable "additional_disks" {
     error_message = "Each additional disk discard value must be ignore or on."
   }
 }
+
+variable "delete_unreferenced_disks_on_destroy" {
+  description = "Delete unreferenced disks when destroying a VM."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
+variable "purge_on_destroy" {
+  description = "Purge the VM from Proxmox configuration on destroy."
+  type        = bool
+  default     = false
+  nullable    = false
+}

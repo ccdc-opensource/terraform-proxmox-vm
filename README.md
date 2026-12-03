@@ -128,6 +128,8 @@ Legacy provider defaults may still apply.
 | `cloud_init` | object | Legacy only. Null omits initialization; `{}` enables native cloud-init with the indexed VM name as hostname. Other settings are optional. |
 | `root_disk` | object | OS disk `slot`, `size_gb`, and optional `ssd`, `discard`, `iothread`, and `datastore_id`; all three legacy-required fields are `slot`, `size_gb`, and `datastore_id`. |
 | `additional_disks` | map(object) | Disk slot to `{ size_gb, datastore_id, ssd?, discard?, iothread? }`; default `{}`. |
+| `delete_unreferenced_disks_on_destroy` | bool | Delete unreferenced disks when destroying a VM; default `false`. |
+| `purge_on_destroy` | bool | Purge the VM from Proxmox configuration on destroy; default `false`. |
 
 In legacy mode, the provider may skip empty tag lists during clone creation and
 refresh. Consequently, inherited template tags or previously unmanaged tags
