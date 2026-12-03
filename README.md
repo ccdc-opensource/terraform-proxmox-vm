@@ -34,7 +34,7 @@ The module does not install, configure, or invoke ProxLB.
 ## Requirements
 
 - Terraform >= 1.7.0.
-- `bpg/proxmox ~> 0.118.1`.
+- `bpg/proxmox ~> 0.125.0`.
 - An existing, bootable template and permissions to clone/configure VMs on the
   target node and storage.
 - Provider authentication configured in the calling root module. Use the
@@ -348,7 +348,7 @@ terraform -chdir=examples/disks validate
 ## Provider references
 
 - [bpg/proxmox provider repository](https://github.com/bpg/terraform-provider-proxmox)
-- [Cloned VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/resources/cloned_vm.md)
-- [Legacy VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/resources/virtual_environment_vm.md)
-- [Template inheritance guide](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/docs/guides/cloned-vm.md)
+- [Cloned VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/resources/cloned_vm.md)
+- [Legacy VM resource](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/resources/virtual_environment_vm.md)
+- [Template inheritance guide](https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.0/docs/guides/cloned-vm.md)
 - [Device update implementation](https://github.com/bpg/terraform-provider-proxmox/blob/v0.118.1/fwprovider/nodes/clonedvm/resource.go)
